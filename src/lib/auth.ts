@@ -57,7 +57,8 @@ export async function createSession(userId: string, userAgent?: string | null) {
 
   const isHttps =
     (process.env.NEXT_PUBLIC_APP_URL ?? '').startsWith('https://') ||
-    process.env.VERCEL === '1';
+    process.env.VERCEL === '1' ||
+    process.env.RENDER === 'true';
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE_NAME, rawToken, {
     httpOnly: true,
