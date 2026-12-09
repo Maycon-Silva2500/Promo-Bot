@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { cache } from 'react';
 import { cookies } from 'next/headers';
 import { isDatabaseConfigured, query } from './db';
 
@@ -84,7 +85,7 @@ export async function destroySession() {
   cookieStore.delete(SESSION_COOKIE_NAME);
 }
 
-export async function getCurrentUser(): Promise<SessionUser | null> {
+export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   if (!isDatabaseConfigured()) return null;
 
   const cookieStore = await cookies();
@@ -103,4 +104,4 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
   );
 
   return rows[0] ?? null;
-}
+});
