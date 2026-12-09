@@ -40,6 +40,6 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     message:
-      'Se o e-mail estiver cadastrado, um token seguro de recuperação foi gerado. Para envio automático por e-mail em produção, configure um provedor SMTP/Resend na Etapa 9.',
+      'Se o e-mail estiver cadastrado, um token seguro de recuperação foi gerado. Para envio automático por e-mail em produção, configure um provedor SMTP ou Resend.',
   });
 }

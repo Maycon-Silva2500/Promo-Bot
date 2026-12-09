@@ -164,7 +164,7 @@ export default async function DashboardPage() {
             <Sparkles size={16} style={{ color: 'var(--brand)' }} />
           </div>
           <div className="kpi-value">{linksCount}</div>
-          <div className="kpi-meta">Conversão automática na Etapa 3</div>
+          <div className="kpi-meta">Conversão automática com seu ID de afiliado</div>
         </article>
 
         <article className="card">
@@ -173,7 +173,7 @@ export default async function DashboardPage() {
             <ShoppingBag size={16} style={{ color: 'var(--brand)' }} />
           </div>
           <div className="kpi-value">{productsCount}</div>
-          <div className="kpi-meta">Robô de busca na Etapa 4</div>
+          <div className="kpi-meta">Monitorados pelo robô e curadoria</div>
         </article>
 
         <article className="card">

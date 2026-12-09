@@ -49,12 +49,18 @@ export async function POST(request: Request) {
       );
     }
 
+    const countRes = await client.query<{ count: string }>(
+      'select count(*)::text as count from public.users'
+    );
+    const isFirstUser = Number(countRes.rows[0]?.count ?? 0) === 0;
+    const role = isFirstUser ? 'admin' : 'user';
+
     const passwordHash = hashPassword(password);
     const { rows } = await client.query<{ id: string; email: string; full_name: string }>(
-      `insert into public.users (email, password_hash, full_name)
-       values ($1, $2, $3)
+      `insert into public.users (email, password_hash, full_name, role)
+       values ($1, $2, $3, $4)
        returning id, email, full_name`,
-      [email, passwordHash, fullName]
+      [email, passwordHash, fullName, role]
     );
 
     const user = rows[0];

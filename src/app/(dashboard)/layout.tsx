@@ -3,6 +3,8 @@ import { AppShell } from '@/components/AppShell';
 import { getCurrentUser } from '@/lib/auth';
 import { isDatabaseConfigured } from '@/lib/db';
 
+export const dynamic = 'force-dynamic';
+
 export default async function DashboardLayout({
   children,
 }: {

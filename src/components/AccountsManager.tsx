@@ -714,7 +714,7 @@ export function AccountsManager({
                   Nenhum link gerado nesta conta ainda
                 </p>
                 <p style={{ fontSize: '0.82rem', marginTop: 4 }}>
-                  Assim que o gerador de links (Etapa 3) converter produtos usando esta conta, todos
+                  Assim que o gerador de links converter produtos usando esta conta, todos
                   os registros aparecerão aqui.
                 </p>
               </div>
