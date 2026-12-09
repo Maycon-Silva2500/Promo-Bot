@@ -4,8 +4,8 @@ services:
     runtime: node
     plan: free
     buildCommand: npm ci && npm run build
-    startCommand: npm run start
-    healthCheckPath: /api/health
+    startCommand: npx next start -H 0.0.0.0 -p ${PORT:-10000}
+    healthCheckPath: /login
     envVars:
       - key: NODE_VERSION
         value: 22
