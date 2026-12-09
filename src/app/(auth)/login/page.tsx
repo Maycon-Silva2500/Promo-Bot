@@ -125,7 +125,10 @@ export default function LoginPage() {
       </div>
 
       <p style={{ marginTop: 20, fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-        Desenvolvido por Maycon Silva.
+        Desenvolvido por Maycon Silva.{' '}
+        <Link href="/sobre" style={{ color: 'var(--brand-text)', fontWeight: 500 }}>
+          Sobre o PromoBot
+        </Link>
       </p>
     </div>
   );

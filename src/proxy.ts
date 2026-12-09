@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 const SESSION_COOKIE_NAME = 'promobot_session';
-const PUBLIC_PATHS = ['/login', '/cadastro', '/recuperar-senha', '/api/auth', '/api/health', '/api/cron'];
+const PUBLIC_PATHS = ['/login', '/cadastro', '/recuperar-senha', '/sobre', '/api/auth', '/api/health', '/api/cron'];
 
 function isPublicPath(pathname: string): boolean {
   return PUBLIC_PATHS.some(
